@@ -1,0 +1,652 @@
+Vytvoř prototyp webové aplikace dle následujících požadavků. 
+
+
+Úkol Ú5 
+
+Skupina: út 8:15 
+
+Jména: Filip Ulman, Jiří Holoubek 
+
+1. Základní popis 
+
+Název procesu 
+
+Zajištění formálních náležitostí a technické připravenosti pro zahájení práce nového zaměstnance (elektronický onboarding podle TO-BE modelu z Ú4). 
+
+Cíl procesu 
+
+Zajistit, aby nový zaměstnanec měl vyřízené vstupní administrativní náležitosti, absolvoval BOZP a seznámení s pracovištěm hned první den, převzal techniku a přístupy a po školení k systémům byl připraven zahájit práci na své pozici. Údaje o zaměstnanci se přitom zadávají jen jednou (do e-dotazníku) a dál je přebírají HRIS a IT ticket bez papírových dokumentů a ručního přepisu. 
+
+Popis 
+
+Proces pokrývá úvodní fázi onboardingu nového zaměstnance a navazuje na TO-BE model z Ú4. Začíná na HR oddělení ověřením totožnosti, po kterém HR pošle novému zaměstnanci odkaz na elektronický dotazník. Zaměstnanec dotazník vyplní a odešle. Systém údaje automaticky zkontroluje. Pokud kontrolou neprojdou, HR pošle žádost o opravu. Ověřené údaje systém uloží do personálního informačního systému (HRIS), který je jediným zdrojem údajů pro HR i IT. 
+
+Po uložení do HRIS se proces rozdělí na dvě souběžné větve. Koordinátor pošle přes sdílený kalendář pozvánku a provede BOZP a seznámení s pracovištěm. Zároveň systém z HRIS automaticky vytvoří IT ticket. IT podle pozice určí balíček techniky (standardní ze skladu, nebo nestandardní k objednání), zkontroluje předvyplněné údaje a systém založí uživatelské účty. Jakmile je vše připraveno, IT pošle zaměstnanci oznámení, ten si techniku vyzvedne a IT mu ji předá spolu s přístupy. Proces končí školením k systémům, po kterém je zaměstnanec připraven k výkonu práce. 
+
+Úkol Ú5 popisuje požadavky na informační podporu tohoto procesu. Vychází z problémových míst P1–P3 z Ú3 (čekání na techniku, opakovaný přepis, vrácený dotazník) a z úloh TO-BE modelu, na které se jednotlivé požadavky odkazují. 
+
+2. Katalog funkčních a nefunkčních požadavků 
+
+2.1 Funkční požadavky 
+
+Priority určujeme metodou MoSCoW (M – must, S – should, C – could). Požadavky s prioritou M jsou nutné pro pilotní provoz. FR10 (automatické zakládání účtů) má podle plánu z Ú4 nižší prioritu a zapne se až po pilotu. Sloupec Zdroj říká, odkud požadavek vychází: z problémů P1–P3 v Ú3, z optimalizačních zásahů a plánu změny v Ú4, nebo z legislativy (GDPR). 
+
+ID 
+
+Požadavek 
+
+Zdroj 
+
+Vazba na TO-BE 
+
+Priorita 
+
+FR01 
+
+Systém umožní HR po ověření totožnosti zadat jméno, osobní e-mail, pozici a datum nástupu a odeslat novému zaměstnanci jednorázový odkaz na e-dotazník. 
+
+TO-BE (Ú4) 
+
+„Send e-questionnaire link“, „Questionnaire link received“ 
+
+M 
+
+FR02 
+
+Systém poskytne e-dotazník s povinnými poli, předvyplní údaje známé z HR (jméno, pozice, datum nástupu) a nedovolí odeslat neúplný dotazník. 
+
+Ú3 – P3 
+
+„Fill out e-questionnaire“, „Submit questionnaire“ 
+
+M 
+
+FR03 
+
+Systém po odeslání automaticky zkontroluje údaje (povinná pole, formát rodného čísla, čísla účtu, e-mailu, PSČ). 
+
+Ú3 – P3, Ú4 – automatizace 
+
+„Check data automatically“, brána „Data valid?“ 
+
+M 
+
+FR04 
+
+Systém umožní HR odeslat žádost o opravu s označením chybných polí. Zaměstnanec opraví jen tato pole a dotazník odešle znovu. 
+
+Ú3 – P3 
+
+„Request data correction“, „Correction requested“ 
+
+M 
+
+FR05 
+
+Systém uloží ověřené údaje do HRIS bez ručního přepisu. HRIS je jediný zdroj údajů o zaměstnanci. 
+
+Ú3 – P2 
+
+„Import data to HRIS“, úložiště HRIS 
+
+M 
+
+FR06 
+
+Systém z údajů v HRIS automaticky vytvoří IT ticket (jméno, pozice, oddělení, datum nástupu) a zaznamená čas vytvoření. 
+
+Ú3 – P2, Ú4 – automatizace 
+
+„Create IT ticket from HRIS“, IT ticket 
+
+M 
+
+FR07 
+
+Systém přiřadí k ticketu balíček techniky podle pozice a rozliší standardní balíček (sklad) od nestandardní techniky (objednávka). 
+
+Ú4 – triáž 
+
+„Determine equipment package“, brána „Standard package?“ 
+
+S 
+
+FR08 
+
+Systém upozorní koordinátora na nový nástup a umožní mu poslat pozvánku na BOZP a orientaci přes sdílený kalendář. 
+
+Ú3 – P1 
+
+„Send orientation invitation“, „Orientation invitation received“ 
+
+M 
+
+FR09 
+
+Systém zobrazí IT předvyplněné údaje pro účty k potvrzení. Chybný údaj IT neopravuje v ticketu, ale vrátí ho HR k opravě v HRIS (výjimka mimo hlavní tok TO-BE). 
+
+Ú3 – P2 
+
+„Verify prefilled account data“ 
+
+M 
+
+FR10 
+
+Systém po potvrzení údajů automaticky založí uživatelské účty (doména, e-mail) a zapíše přihlašovací jméno do ticketu. 
+
+Ú4 – plán změny 
+
+„Create user accounts“ 
+
+C 
+
+FR11 
+
+Systém po dokončení přípravy techniky i účtů pošle novému zaměstnanci oznámení o připravenosti techniky. 
+
+Ú3 – P1 
+
+„Send HW readiness notification“, „Receive HW readiness notification“ 
+
+M 
+
+FR12 
+
+Systém umožní IT zaznamenat předání techniky a přístupů (inventární čísla, čas předání) a uzavřít ticket. 
+
+Ú3 – P2 (měření), Ú4 – metriky 
+
+„Hand over equipment and access“, „Pick up hardware“ 
+
+M 
+
+FR13 
+
+Systém umožní koordinátorovi zaznamenat absolvování BOZP, orientace a školení k systémům a označit nástup jako dokončený. 
+
+Ú4 – metriky 
+
+„Conduct OHS and workplace orientation“, „Conduct system training“ 
+
+S 
+
+FR14 
+
+Systém zobrazí vlastníkovi procesu přehled metrik: dobu vyřízení ticketu, podíl odložených orientací, vrácené dotazníky a opravy údajů. 
+
+Ú4 – metriky, plán změny 
+
+celý proces (metriky z Ú4) 
+
+S 
+
+ 
+
+2.2 Nefunkční požadavky 
+
+Nefunkční požadavky popisují, jak má systém fungovat (výkon, bezpečnost, dostupnost, použitelnost). Vycházejí z toho, že v procesu pracujeme s osobními údaji a že podle Ú4 chceme využít stávající HRIS, helpdesk a kalendář. U každého uvádíme stejně jako u funkčních požadavků zdroj, vazbu na TO-BE a prioritu. 
+
+ID 
+
+Požadavek 
+
+Zdroj 
+
+Vazba na TO-BE 
+
+Priorita 
+
+NFR01 
+
+Výkon: Automatická kontrola dotazníku proběhne do 5 s po odeslání. IT ticket vznikne nejpozději 1 min po uložení údajů do HRIS. 
+
+Ú4 – automatizace 
+
+„Check data automatically“, „Create IT ticket from HRIS“ 
+
+S 
+
+NFR02 
+
+Bezpečnost: Osobní údaje (rodné číslo, číslo účtu, adresa) se přenášejí šifrovaně (HTTPS/TLS) a jsou šifrované i v úložišti. Zpracování odpovídá GDPR. 
+
+GDPR 
+
+„Fill out e-questionnaire“, „Import data to HRIS“ 
+
+M 
+
+NFR03 
+
+Bezpečnost: Přístup je řízen podle rolí: HR vidí všechny údaje, IT jen údaje potřebné pro účty a techniku, koordinátor jen jméno, pozici a termíny. Pracovníci se přihlašují firemním účtem. 
+
+GDPR (minimalizace údajů) 
+
+„Verify prefilled account data“, „Conduct system training“ 
+
+M 
+
+NFR04 
+
+Bezpečnost: Odkaz na e-dotazník je jednorázový, platí 7 dní a je vázaný na konkrétního zaměstnance. 
+
+GDPR 
+
+„Send e-questionnaire link“ 
+
+M 
+
+NFR05 
+
+Auditovatelnost: Systém zaznamenává každou změnu údajů a stavu ticketu (kdo, kdy, co). Záznamy jsou podkladem pro metriky z Ú4. 
+
+Ú3 – P2 (náklady se neměří), Ú4 – metriky 
+
+„Create IT ticket from HRIS“ 
+
+M 
+
+NFR06 
+
+Dostupnost: Systém je dostupný alespoň 99 % pracovní doby (Po–Pá 7–17 h). Při výpadku integrace platí záložní postup: IT založí účty ručně podle ticketu. 
+
+Ú4 – rizika (záložní postup) 
+
+„Create user accounts“ 
+
+S 
+
+NFR07 
+
+Použitelnost: E-dotazník lze vyplnit v prohlížeči na počítači i mobilu bez instalace a bez firemního účtu, v češtině, přibližně do 15 min. Chybová hlášení jsou u konkrétního pole a říkají, co opravit. 
+
+Ú3 – P3 
+
+„Fill out e-questionnaire“ 
+
+S 
+
+NFR08 
+
+Použitelnost: Zaškolení HR, IT a koordinátorů na nový postup nepřesáhne 1 hodinu (krátké školení podle plánu změny z Ú4). 
+
+Ú4 – plán změny 
+
+celý proces (všechny role) 
+
+S 
+
+NFR09 
+
+Integrace: Řešení využije stávající HRIS, helpdesk a sdílený kalendář. Propojení probíhá přes jejich rozhraní (API), bez nákupu nového systému. 
+
+Ú4 – levná řešení 
+
+„Import data to HRIS“, „Create IT ticket from HRIS“, „Create user accounts“ 
+
+M 
+
+NFR10 
+
+Uchování dat: Rozpracované a neodeslané dotazníky se po vypršení odkazu smažou. Údaje v HRIS se uchovávají podle skartačního řádu firmy. 
+
+GDPR 
+
+celý proces (e-dotazník, HRIS) 
+
+S 
+
+ 
+
+3. Use Case 
+
+3.1 UC01: Vyplnění a odeslání e-dotazníku 
+
+Aktér: Nový zaměstnanec (primární), HR (sekundární), systém 
+
+Vazba na TO-BE: User Task „Fill out e-questionnaire“ (navazují „Submit questionnaire“, „Check data automatically“ a „Import data to HRIS“) 
+
+Pokryté požadavky: FR01–FR05; NFR01, NFR02, NFR04, NFR07, NFR09 
+
+Vstupní podmínka: HR ověřilo totožnost nového zaměstnance a odeslalo mu odkaz na e-dotazník. Odkaz je platný. 
+
+Hlavní scénář: 
+
+1. Nový zaměstnanec otevře odkaz z e-mailu. 
+
+2. Systém zobrazí e-dotazník s předvyplněným jménem, pozicí a datem nástupu. 
+
+3. Nový zaměstnanec vyplní osobní údaje, kontakty, bankovní spojení a zdravotní pojišťovnu. 
+
+4. Nový zaměstnanec dotazník odešle. 
+
+5. Systém automaticky zkontroluje povinná pole a formát údajů. 
+
+6. Systém uloží údaje do HRIS a zaměstnanci potvrdí, že je dotazník přijatý. 
+
+Alternativy: 
+
+1a: Odkaz vypršel – systém zobrazí hlášení a nový zaměstnanec požádá HR o nový odkaz (FR01). 
+
+4a: Povinné pole je prázdné – systém dotazník neodešle a pole zvýrazní. Pokračuje se krokem 3. 
+
+5a: Údaje neprojdou kontrolou (např. neplatné rodné číslo) – HR odešle žádost o opravu s označenými poli, zaměstnanec je opraví a pokračuje se krokem 4. 
+
+Akceptační kritérium: 
+
+Dotazník s prázdným povinným polem nelze odeslat. 
+
+Po úspěšné kontrole jsou údaje v HRIS bez ručního přepisu ze strany HR. 
+
+Napoprvé projde alespoň 95 % dotazníků (cíl First-Time-Right z Ú4). 
+
+3.2 UC02: Zpracování IT ticketu a příprava techniky a účtů 
+
+Aktér: Správce IT (primární), systém 
+
+Vazba na TO-BE: User Task „Verify prefilled account data“ (navazují „Create IT ticket from HRIS“, „Determine equipment package“, „Create user accounts“, „Send HW readiness notification“ a „Hand over equipment and access“) 
+
+Pokryté požadavky: FR06, FR07, FR09–FR12; NFR01, NFR03, NFR05, NFR06, NFR09 
+
+Vstupní podmínka: Údaje nového zaměstnance jsou ověřené a uložené v HRIS. 
+
+Hlavní scénář: 
+
+1. Systém z HRIS automaticky vytvoří IT ticket a zaznamená čas vytvoření. 
+
+2. Systém k ticketu přiřadí balíček techniky podle pozice. 
+
+3. Správce IT otevře ticket, zkontroluje předvyplněné údaje pro účty a potvrdí je. 
+
+4. Systém založí uživatelské účty a zapíše přihlašovací jméno do ticketu. 
+
+5. Správce IT připraví standardní techniku ze skladu a v ticketu ji označí jako připravenou. 
+
+6. Systém po dokončení techniky i účtů pošle novému zaměstnanci oznámení o připravenosti. 
+
+7. Nový zaměstnanec si techniku vyzvedne, správce IT mu ji předá i s přístupy a zaznamená předání v ticketu. 
+
+Alternativy: 
+
+2a: Pozice nemá standardní balíček – správce IT techniku objedná, ticket má stav „čeká na dodání“ a po dodání se pokračuje krokem 5. 
+
+3a: Předvyplněné údaje jsou chybné – správce IT vrátí ticket HR s poznámkou, HR údaje opraví v HRIS a ticket se aktualizuje. 
+
+4a: Automatické zakládání účtů není zapnuté (pilot) nebo integrace nefunguje – správce IT založí účty ručně podle údajů v ticketu. 
+
+Akceptační kritérium: 
+
+IT ticket vznikne nejpozději 1 min po uložení do HRIS a IT nezadává žádný údaj ručně znovu. 
+
+Ticket obsahuje čas vytvoření, připravenosti a předání techniky. 
+
+Ruční práce IT s údaji klesne na nejvýše 2 min na nástup (cíl z Ú4). 
+
+3.3 UC03: Naplánování a provedení orientace a školení 
+
+Aktér: Koordinátor (primární), nový zaměstnanec, systém 
+
+Vazba na TO-BE: User Tasky „Conduct system training“ a „Complete system training“ (navazují „Send orientation invitation“ a „Conduct OHS and workplace orientation“) 
+
+Pokryté požadavky: FR08, FR13; NFR03 
+
+Vstupní podmínka: Údaje nového zaměstnance jsou uložené v HRIS a je známé datum nástupu. 
+
+Hlavní scénář: 
+
+1. Systém upozorní koordinátora na nový nástup. 
+
+2. Koordinátor ve sdíleném kalendáři vybere termín BOZP a seznámení s pracovištěm na první den a odešle pozvánku. 
+
+3. Nový zaměstnanec pozvánku obdrží a potvrdí. 
+
+4. Koordinátor provede BOZP a seznámení s pracovištěm a zaznamená jejich absolvování. 
+
+5. Po předání techniky (ticket ve stavu „předáno“) systém koordinátorovi ukáže, že může začít školení k systémům. 
+
+6. Koordinátor provede školení k systémům a označí nástup jako dokončený. 
+
+Alternativy: 
+
+2a: Koordinátor v daný den není k dispozici – určí zástupce, kterému systém pozvánku přepošle. 
+
+3a: Nový zaměstnanec termín odmítne – koordinátor navrhne jiný termín a pokračuje se krokem 3. 
+
+5a: Technika ještě není předaná – školení k systémům čeká, BOZP a orientace už ale proběhly. 
+
+Akceptační kritérium: 
+
+BOZP a orientace začnou první den bez ohledu na stav IT ticketu. 
+
+Odložená orientace se týká nejvýše 5 % nástupů (cíl z Ú4). 
+
+V systému je záznam o absolvování BOZP a školení k systémům. 
+
+ 
+
+4. Datové entity 
+
+Přehled datových entit a jejich atributů. PK označuje primární klíč, FK cizí klíč. 
+
+Entita 
+
+Atributy 
+
+Popis a vazby 
+
+Zaměstnanec 
+
+id_zamestnance (PK), jméno, příjmení, datum narození, rodné číslo, adresa, telefon, osobní e-mail, číslo účtu, zdravotní pojišťovna, id_pozice (FK), datum nástupu, stav nástupu (odkaz odeslán / údaje uloženy / dokončen) 
+
+Hlavní záznam v HRIS – jediný zdroj údajů pro HR i IT. 
+
+E-dotazník 
+
+id_dotazniku (PK), id_zamestnance (FK), token odkazu, platnost odkazu, datum odeslání, stav (rozpracovaný / odeslaný / k opravě / schválený), počet oprav 
+
+Patří k jednomu zaměstnanci. Počet oprav slouží pro metriku First-Time-Right. 
+
+Žádost o opravu 
+
+id_zadosti (PK), id_dotazniku (FK), chybné pole, popis chyby, vytvořil (FK Pracovník), datum vytvoření, datum opravy 
+
+Dotazník může mít více žádostí o opravu. 
+
+Pozice 
+
+id_pozice (PK), název, oddělení, id_balicku (FK) 
+
+Každá pozice má výchozí balíček techniky. 
+
+Balíček techniky 
+
+id_balicku (PK), název, seznam typů zařízení, standardní (ano/ne) 
+
+Podle něj se rozhoduje „Standard package?“. 
+
+IT ticket 
+
+id_ticketu (PK), id_zamestnance (FK), id_balicku (FK), řešitel (FK Pracovník), stav (nový / čeká na dodání / připraveno / předáno = uzavřený), čas vytvoření, čas připravenosti, čas předání, poznámka 
+
+Vzniká automaticky z HRIS. Časy slouží k měření doby vyřízení. 
+
+Zařízení 
+
+inventární číslo (PK), typ, model, sériové číslo, stav (sklad / objednáno / vydáno), id_ticketu (FK) 
+
+K jednomu ticketu patří více zařízení. 
+
+Uživatelský účet 
+
+id_uctu (PK), id_zamestnance (FK), systém (doména, e-mail, …), přihlašovací jméno, datum založení, způsob založení (automaticky / ručně), stav 
+
+Zaměstnanec má více účtů. Způsob založení ukazuje využití automatizace. 
+
+Událost onboardingu 
+
+id_udalosti (PK), id_zamestnance (FK), typ (BOZP a orientace / školení k systémům), termín, koordinátor (FK Pracovník), stav, datum absolvování 
+
+Záznam pozvánky a absolvování. Slouží k měření odložených orientací. 
+
+Pracovník 
+
+id_pracovnika (PK), jméno, příjmení, e-mail, role (HR / IT / koordinátor / vlastník procesu) 
+
+Uživatel systému. Role určuje přístup k údajům (NFR03). 
+
+Hlavní vazby: Zaměstnanec 1 : 1 E-dotazník, E-dotazník 1 : N Žádost o opravu, Pozice 1 : N Zaměstnanec, Balíček techniky 1 : N Pozice, Zaměstnanec 1 : 1 IT ticket, IT ticket 1 : N Zařízení, Zaměstnanec 1 : N Uživatelský účet a 1 : N Událost onboardingu, Pracovník 1 : N IT ticket / Událost onboardingu. 
+
+5. Automatické kroky a rozhraní (Service Tasky) 
+
+V TO-BE modelu provádí systém bez zásahu člověka tři Service Tasky a dva Business Rule Tasky. U každého kroku popisujeme, co ho spustí, s jakými údaji pracuje, co vytvoří, přes jaké rozhraní komunikuje a co se stane při chybě. Podle NFR09 využíváme stávající HRIS, helpdesk a sdílený kalendář, proto rozhraní uvádíme jako návrh REST API s daty ve formátu JSON. Konkrétní adresy se upřesní podle dokumentace těchto systémů. 
+
+5.1 Check data automatically (Business Rule Task) 
+
+Spouštěč: nový zaměstnanec odešle e-dotazník („Submit questionnaire“). 
+
+Vstup: vyplněný e-dotazník (entity E-dotazník a Zaměstnanec). 
+
+Zpracování: kontrola povinných polí a formátu rodného čísla, čísla účtu, e-mailu a PSČ. 
+
+Výstup: výsledek kontroly a seznam chybných polí. Dotazník dostane stav „schválený“, nebo „k opravě“. 
+
+Rozhraní: interní služba formuláře, návrh: POST /questionnaires/{id}/validate → {valid, errors: [{field, message}]}. 
+
+Při chybě: dotazník ve stavu „k opravě“ se zobrazí HR jako úkol „Request data correction“ s předvyplněnými chybnými poli (FR04). 
+
+Požadavky: FR03, NFR01 
+
+5.2 Import data to HRIS (Service Task) 
+
+Spouštěč: dotazník je ve stavu „schválený“ (brána „Data valid?“ = Yes). 
+
+Vstup: údaje z e-dotazníku. 
+
+Zpracování: doplní údaje do záznamu Zaměstnanec v HRIS, který vznikl při odeslání odkazu (FR01), a nastaví stav nástupu „údaje uloženy“. 
+
+Výstup: aktualizovaný záznam Zaměstnanec a čas uložení. 
+
+Rozhraní: API HRIS, návrh: PUT /employees/{id} (JSON), přenos přes HTTPS (NFR02). 
+
+Při chybě: systém zápis opakuje. Pokud se nepodaří, upozorní HR. Údaje zůstávají v dotazníku a nikdo je ručně nepřepisuje. 
+
+Požadavky: FR05, NFR02, NFR09 
+
+5.3 Create IT ticket from HRIS (Service Task) 
+
+Spouštěč: úspěšné uložení údajů do HRIS (paralelní brána za krokem 5.2). 
+
+Vstup: jméno, příjmení, pozice, oddělení a datum nástupu z HRIS. 
+
+Zpracování: vytvoří ticket ve frontě IT a zapíše čas vytvoření. 
+
+Výstup: IT ticket ve stavu „nový“. 
+
+Rozhraní: API helpdesku, návrh: POST /tickets (JSON). 
+
+Při chybě: systém vytvoření opakuje. Pokud se nepodaří, upozorní IT, které ticket založí ručně podle údajů v HRIS (záložní postup, NFR06). 
+
+Požadavky: FR06, NFR01, NFR05, NFR09 
+
+5.4 Determine equipment package (Business Rule Task) 
+
+Spouštěč: vznik IT ticketu. 
+
+Vstup: pozice zaměstnance a její výchozí Balíček techniky. 
+
+Zpracování: pravidlo: pozice má výchozí balíček a balíček je standardní → „Standard package?“ = Yes, jinak No. Pravidlo lze zapsat jako rozhodovací tabulku DMN. 
+
+Výstup: balíček techniky a příznak standardní ano/ne v ticketu. 
+
+Rozhraní: interní pravidlo nad entitami Pozice a Balíček techniky, bez externího systému. 
+
+Při chybě: pozice bez balíčku se v ticketu označí jako nestandardní a posoudí ji IT. 
+
+Požadavky: FR07 
+
+5.5 Create user accounts (Service Task) 
+
+Spouštěč: IT potvrdí předvyplněné údaje („Verify prefilled account data“). 
+
+Vstup: jméno, příjmení, oddělení, pozice a datum nástupu. 
+
+Zpracování: založí doménový účet a e-mail. Přihlašovací jméno vytvoří podle firemní konvence a účty aktivuje ke dni nástupu. 
+
+Výstup: Uživatelský účet se způsobem založení „automaticky“ a přihlašovací jméno zapsané do ticketu. 
+
+Rozhraní: API firemní adresářové služby (správa uživatelů domény a e-mailu). 
+
+Při chybě: IT založí účty ručně podle ticketu (NFR06), způsob založení je „ručně“. Do konce pilotu se tak postupuje vždy (FR10 má prioritu C). 
+
+Požadavky: FR10, NFR06, NFR09 
+
+6. Akceptační kritéria 
+
+Ověřitelná akceptační kritéria uvádíme u požadavků s prioritou M, které jsou nutné pro pilotní provoz. Kritéria k jednotlivým Use Case jsou v kapitole 3. 
+
+ID 
+
+Akceptační kritérium 
+
+FR01 
+
+Po zadání jména, e-mailu, pozice a data nástupu HR odešle odkaz. Zaměstnanec dostane e-mail do 1 min a odkaz otevře dotazník právě jeho. 
+
+FR02 
+
+Jméno, pozice a datum nástupu jsou předvyplněné. Dotazník s prázdným povinným polem nelze odeslat. 
+
+FR03 
+
+Dotazník s neplatným rodným číslem, číslem účtu, e-mailem nebo PSČ dostane stav „k opravě“ a chybná pole jsou vypsaná. 
+
+FR04 
+
+V žádosti o opravu může zaměstnanec měnit jen označená pole. Po odeslání proběhne kontrola znovu. 
+
+FR05 
+
+Údaje v HRIS jsou po schválení shodné s dotazníkem a HR nic ručně nepřepisuje. 
+
+FR06 
+
+Ticket vznikne do 1 min po uložení do HRIS a obsahuje jméno, pozici, oddělení, datum nástupu a čas vytvoření. 
+
+FR08 
+
+Koordinátor dostane upozornění na nový nástup. Odeslaná pozvánka je v kalendáři koordinátora i nového zaměstnance. 
+
+FR09 
+
+IT potvrdí předvyplněné údaje jedním krokem. Údaje v ticketu nelze přepsat, lze je jen vrátit HR k opravě. 
+
+FR11 
+
+Oznámení odejde automaticky, až když má ticket stav „připraveno“ (technika i účty jsou připravené). Dřív neodejde. 
+
+FR12 
+
+Po zaznamenání předání obsahuje ticket inventární čísla a čas předání a má stav „předáno“, tedy je uzavřený. 
+
+NFR02 
+
+Systém nepřijme spojení bez HTTPS. Rodné číslo, číslo účtu a adresa jsou v databázi uložené šifrovaně. 
+
+NFR03 
+
+Přihlášený pracovník IT nevidí rodné číslo ani číslo účtu. Koordinátor vidí jen jméno, pozici a termíny. 
+
+NFR04 
+
+Odkaz po odeslání dotazníku nebo po 7 dnech nefunguje a nejde použít pro jiného zaměstnance. 
+
+NFR05 
+
+Každá změna údajů a stavu ticketu má v auditním záznamu uživatele, čas a původní i novou hodnotu. 
+
+NFR09 
+
+Řešení nevyžaduje nákup nového systému. Všechna propojení vedou přes rozhraní stávajícího HRIS, helpdesku a kalendáře. 
+
+

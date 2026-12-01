@@ -1,0 +1,17 @@
+{
+  "name": "nastup-zamestnance-prototyp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototyp webové aplikace pro digitální nástup nového zaměstnance (HR, IT, koordinátor, vlastník procesu).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:https": "node server.js --https",
+    "cert": "node scripts/make-cert.js",
+    "seed": "node server.js --seed",
+    "test": "node test/acceptance.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
